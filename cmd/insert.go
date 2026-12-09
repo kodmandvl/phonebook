@@ -1,5 +1,5 @@
 /*
-Copyright © 2021 Mihalis Tsoukalos <mihalistsoukalos@gmail.com>
+Copyright © 2026 Dmitry Kornev <kodmandvl>
 */
 
 package cmd
