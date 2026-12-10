@@ -7,7 +7,9 @@ package cmd
 import (
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
+	"time"
 
 	"github.com/spf13/cobra"
 )
@@ -53,6 +55,13 @@ func search(key string) *Entry {
 		return nil
 	}
 
+	// Update LastAccess field and save data to file:
+	data[i].LastAccess = strconv.FormatInt(time.Now().Unix(), 10)
+	err := saveJSONFile(JSONFILE)
+	if err != nil {
+		fmt.Println("save JSON file after search:", err)
+		return nil
+	}
 	return &data[i]
 }
 

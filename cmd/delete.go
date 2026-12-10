@@ -34,7 +34,9 @@ var deleteCmd = &cobra.Command{
 
 func init() {
 	rootCmd.AddCommand(deleteCmd)
-	deleteCmd.Flags().String("key", "", "Key to delete")
+	// deleteCmd.Flags().String("key", "", "Key to delete")
+	// Or so:
+	deleteCmd.Flags().StringP("key", "k", "", "Key to delete")
 }
 
 func deleteEntry(key string) error {

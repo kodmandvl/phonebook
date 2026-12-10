@@ -44,9 +44,11 @@ func Serialize(slice interface{}, w io.Writer) error {
 
 func readJSONFile(filepath string) error {
 	_, err := os.Stat(filepath)
+	// fileInfo, err := os.Stat(filepath)
 	if err != nil {
 		return err
 	}
+	// fmt.Println("fileInfo.IsDir(), fileInfo.ModTime(), fileInfo.Mode(), fileInfo.Name(), fileInfo.Size() =>", fileInfo.IsDir(), fileInfo.ModTime(), fileInfo.Mode(), fileInfo.Name(), fileInfo.Size())
 
 	f, err := os.Open(filepath)
 	if err != nil {
@@ -113,7 +115,7 @@ func setJSONFILE() error {
 		f.Close()
 	}
 
-	fileInfo, err := os.Stat(JSONFILE)
+	fileInfo, _ := os.Stat(JSONFILE)
 	mode := fileInfo.Mode()
 	if !mode.IsRegular() {
 		return fmt.Errorf("%s not a regular file", JSONFILE)
@@ -131,6 +133,8 @@ var rootCmd = &cobra.Command{
 // Execute adds all child commands to the root command and sets flags appropriately.
 // This is called by main.main(). It only needs to happen once to the rootCmd.
 func Execute() {
+	// We see this message every time when run app:
+	fmt.Println("===== Hi! Welcome to this Phone Book application that uses JSON records! =====")
 	err := setJSONFILE()
 	if err != nil {
 		fmt.Println(err)
